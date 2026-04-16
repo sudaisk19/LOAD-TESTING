@@ -1,0 +1,28 @@
+{
+  "name": "load-testing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "generate-report.js",
+  "scripts": {
+    "load": "k6 run --out json=results/load-result.json tests/load-test.js",
+    "stress": "k6 run --out json=results/stress-result.json tests/stress-test.js",
+    "spike": "k6 run --out json=results/spike-result.json tests/spike-test.js",
+    "report": "node generate-report.js",
+    "test:all": "npm run load && npm run stress && npm run spike && npm run report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sudaisk19/LOAD-TESTING.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sudaisk19/LOAD-TESTING/issues"
+  },
+  "homepage": "https://github.com/sudaisk19/LOAD-TESTING#readme",
+  "dependencies": {
+    "k6-html-reporter": "^1.0.5"
+  }
+}

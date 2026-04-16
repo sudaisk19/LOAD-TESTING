@@ -1,0 +1,10 @@
+# Node dependencies
+node_modules/
+
+# k6 raw output files
+results/*.json
+!results/.gitkeep
+
+# Generated HTML reports
+reports/*.html
+!reports/.gitkeep
