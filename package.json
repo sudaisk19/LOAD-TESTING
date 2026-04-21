@@ -4,11 +4,11 @@
   "description": "",
   "main": "generate-report.js",
   "scripts": {
-    "load": "k6 run --out json=results/load-result.json tests/load-test.js",
-    "stress": "k6 run --out json=results/stress-result.json tests/stress-test.js",
-    "spike": "k6 run --out json=results/spike-result.json tests/spike-test.js",
+    "load": "k6 run tests/load-test.js",
+    "stress": "k6 run tests/stress-test.js",
+    "spike": "k6 run tests/spike-test.js",
     "report": "node generate-report.js",
-    "test:all": "npm run load && npm run stress && npm run spike && npm run report"
+    "test:all": "npm run load ; npm run stress ; npm run spike ; npm run report"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,192 @@
+<mxfile host="65bd71144e">
+    <diagram id="zoR_jwxR3pLAbz4kN0s0" name="Page-1">
+        <mxGraphModel dx="377" dy="223" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="Architecture" id="arch">
+        <mxGraphModel dx="377" dy="223" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="Restful Booker — k6 Load Testing Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#1F3A93;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="20" width="800" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" value="High-level flow: developer machine → k6 engine → virtual users → API → metrics → HTML reports" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#555;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="58" width="900" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="dev" value="&lt;b&gt;Developer Machine&lt;/b&gt;&lt;br&gt;(Your Laptop)&lt;br&gt;&lt;i&gt;npm run load / stress / spike&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="120" width="220" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="devIcon" value="" style="shape=mxgraph.bootstrap.monitor;html=1;fillColor=#1F3A93;strokeColor=none;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="140" width="40" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="k6" value="&lt;b&gt;k6 Engine&lt;/b&gt;&lt;br&gt;(Go binary)&lt;br&gt;&lt;i&gt;Reads options&lt;br&gt;Spawns VUs&lt;br&gt;Collects metrics&lt;/i&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="110" width="220" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="vuGroup" value="&lt;b&gt;Virtual Users Pool&lt;/b&gt;&lt;br&gt;(VUs = concurrent threads)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;verticalAlign=top;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="780" y="100" width="280" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="vu1" value="VU 1" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;html=1;outlineConnect=0;fillColor=#60A917;strokeColor=#2D7600;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="140" width="40" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="vu2" value="VU 2" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;html=1;outlineConnect=0;fillColor=#60A917;strokeColor=#2D7600;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="900" y="140" width="40" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="vuN" value="VU N" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=none;verticalAlign=top;html=1;outlineConnect=0;fillColor=#60A917;strokeColor=#2D7600;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="990" y="140" width="40" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" value="&lt;b&gt;Restful Booker API&lt;/b&gt;&lt;br&gt;restful-booker.herokuapp.com&lt;br&gt;&lt;i&gt;GET /booking&lt;/i&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1170" y="120" width="200" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="metrics" value="&lt;b&gt;Metrics Collector&lt;/b&gt;&lt;br&gt;http_req_duration | http_req_failed&lt;br&gt;http_reqs | vus | iterations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="320" width="380" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="thresholds" value="&lt;b&gt;Thresholds Evaluator&lt;/b&gt;&lt;br&gt;p(95) &amp;lt; 500 ms&lt;br&gt;error rate &amp;lt; 1%" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="870" y="310" width="220" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="results" value="&lt;b&gt;results/&lt;/b&gt;&lt;br&gt;load-result.json&lt;br&gt;stress-result.json&lt;br&gt;spike-result.json" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="480" width="220" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="gen" value="&lt;b&gt;generate-report.js&lt;/b&gt;&lt;br&gt;(Node.js)&lt;br&gt;&lt;i&gt;fs.readFileSync → JSON.parse&lt;br&gt;htmlReport() → fs.writeFileSync&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="730" y="485" width="250" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="reports" value="&lt;b&gt;reports/&lt;/b&gt;&lt;br&gt;load-report.html&lt;br&gt;stress-report.html&lt;br&gt;spike-report.html" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1060" y="480" width="220" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="browser" value="&lt;b&gt;Browser&lt;/b&gt;&lt;br&gt;(charts, tables, thresholds)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;shadow=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="1080" y="660" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="pkg" value="&lt;b&gt;k6-html-reporter&lt;/b&gt;&lt;br&gt;(npm package)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF4C3;strokeColor=#B7950B;fontSize=11;dashed=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="630" width="190" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#1F3A93;fontSize=11;fontColor=#000000;" parent="1" source="dev" target="k6" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1Label" value="executes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e1" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" y="-1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#D79B00;fontColor=#000000;" parent="1" source="k6" target="vuGroup" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2Label" value="spawns" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e2" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#B85450;fontColor=#000000;" parent="1" source="vuGroup" target="api" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3Label" value="HTTP GET /booking" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e3" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;dashed=1;fontColor=#000000;" parent="1" source="api" target="vuGroup" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1270" y="280"/>
+                            <mxPoint x="920" y="280"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4Label" value="HTTP response" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e4" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#9673A6;fontColor=#000000;" parent="1" source="vuGroup" target="metrics" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5Label" value="records per request" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e5" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#D6B656;fontColor=#000000;" parent="1" source="metrics" target="thresholds" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6Label" value="evaluates" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e6" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;fontColor=#000000;" parent="1" source="metrics" target="results" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7Label" value="--out json=..." style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e7" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#6C8EBF;fontColor=#000000;" parent="1" source="results" target="gen" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8Label" value="reads JSON" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e8" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e9" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#D79B00;fontColor=#000000;" parent="1" source="gen" target="reports" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9Label" value="writes HTML" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e9" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666;dashed=1;fontColor=#000000;" parent="1" source="pkg" target="gen" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10Label" value="imported by" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#000000;" parent="e10" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e11" style="endArrow=classic;html=1;rounded=0;strokeWidth=2;strokeColor=#666;fontColor=#000000;" parent="1" source="reports" target="browser" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11Label" value="opened in" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontColor=#000000;" parent="e11" vertex="1" connectable="0">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legendBox" value="&lt;b&gt;Legend&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333;fontSize=12;verticalAlign=top;align=left;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="480" width="300" height="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg1" value="▬ Blue   → user / Node.js scripts" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="510" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg2" value="▬ Orange → k6 engine / reports folder" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="535" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg3" value="▬ Green  → virtual users / JSON results" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="560" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg4" value="▬ Red    → external API (Restful Booker)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="585" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg5" value="▬ Purple → metrics collection" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="610" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg6" value="▬ Yellow → thresholds / reporter package" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="635" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg7" value="◇ Diamond = decision / pass-fail gate" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="660" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg8" value="⌭ Cylinder = file / folder storage" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="685" width="275" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="leg9" value="☁ Cloud = external network resource" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="710" width="275" height="20" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
